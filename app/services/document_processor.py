@@ -24,6 +24,9 @@ class DocumentProcessor:
 
     # @classmethod
     # def extract_text(cls, file_path: Path) -> List[Tuple[int], str]:
+    # it depends on what type of doc we are parsing and if document varies then i will do this by llm,
+    # or we can go hybrid as well, first we will try to parse it with python code and when all the field we need
+    # is not filled then we will fill it with llm 
 
 
     @staticmethod

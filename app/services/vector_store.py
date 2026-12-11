@@ -21,7 +21,7 @@ class VectorStore:
         metadatas = [
             {
                 "document_name": c.document_name,
-                "page_number": c.page_number if c.page_number is not None else -q,
+                "page_number": c.page_number if c.page_number is not None else -1,
                 "chunk_id": c.chunk_id,
             }
             for c in chunks
