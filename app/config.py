@@ -14,10 +14,14 @@ class Settings(BaseSettings):
 
     TOP_K: int = 5
     MAX_COSINE_DISTANCE: float = 0.72
+    DB_PATH: Path = Path("data/app.db")
+    PYTHON_EXEC_TIMEOUT: int = 5
+    MAX_AGENT_ITERATIONS: int = 6
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 settings = Settings()
+settings.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 settings.UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 settings.CHROMA_DIR.mkdir(parents=True, exist_ok=True)
