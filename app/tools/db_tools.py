@@ -61,11 +61,11 @@ def make_db_tools(db: DatabaseService):
 
     def delete_record(record_id: int) -> str:
         if record_id < 1:
-            return json.dumps({"error": "record_id must be a positive integer."})
+            return json.dumps({"error": "record id must be a positive."})
         deleted = db.delete_record(record_id)
         if not deleted:
             return json.dumps({"error": f"Record {record_id} not found."})
-        return json.dumps({"status": "deleted", "record_id": record_id})
+        return json.dumps({"status": "deleted", "record id": record_id})
 
     return {
         "create_record": create_record,
