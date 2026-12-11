@@ -1,6 +1,6 @@
 import logging
 from typing import List
-from app.config import settings
+from app.config import Settings
 from app.models.schemas import ChatResponse, SourceReference
 from app.services.database import DatabaseService
 from app.services.vector_store import VectorStore
@@ -19,7 +19,7 @@ class QAService:
     def __init__(self, vector_store: VectorStore, db: DatabaseService):
         self.vector_store = vector_store
         self.db = db
-        self.client = settings.model_api_key
+        self.client = Settings.model_api_key
 
     def answer_question(
         self, question: str, conversation_id: str | None = None, top_k: int = 5
@@ -64,7 +64,7 @@ class QAService:
 
         try:
             resp = self.client.chat.completions.create(
-                model=settings.LLM_MODEL,
+                model=Settings.LLM_MODEL,
                 messages=messages,
                 temperature=0.2,
             )
