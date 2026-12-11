@@ -108,3 +108,5 @@ class DatabaseService:
         with self._connect() as conn:
             cursor = conn.execute("DELETE FROM records WHERE id = ?", (record_id,))
             return cursor.rowcount > 0
+
+    
