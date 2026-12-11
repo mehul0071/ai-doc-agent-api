@@ -3,6 +3,8 @@ from pathlib import Path
 import re
 from typing import List, Optional, Tuple
 
+from app.config import Settings
+
 
 @dataclass
 class DocumentChunk:
@@ -61,4 +63,17 @@ class DocumentProcessor:
         all_chunks: List[DocumentChunk] = []
 
         for page_num, page_text in pages:
-            pieces = cls   
+            pieces = cls.split_text(page_text, Settings.CHUNK_SIZE, Settings.CHUNK_OVERLAP)
+            for idx, piece in enumerate(pieces, start=1):
+                page_tag = f"p{page_num}" if page_num is not None else "doc"
+                chunk_id = f"{document_name}::{page_tag}::c{idx}"
+                all_chunks.append(
+                    DocumentChunk(
+                        chunk_id=chunk_id,
+                        document_name=document_name,
+                        page_number=page_num,
+                        text=piece,
+                    )
+                )
+
+        return all_chunks
